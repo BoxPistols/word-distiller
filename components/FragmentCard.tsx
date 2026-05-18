@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { ACCEPT_TAGS, REJECT_TAGS } from '@/lib/types'
 import type { CorpusItem } from '@/lib/types'
 
@@ -12,7 +12,7 @@ interface Props {
   onReject: (item: Omit<CorpusItem, 'id' | 'created_at'>) => void
 }
 
-export default function FragmentCard({ index, text, inputWord, onAccept, onReject }: Props) {
+function FragmentCard({ index, text, inputWord, onAccept, onReject }: Props) {
   const [verdict, setVerdict] = useState<'accepted' | 'rejected' | null>(null)
   const [acceptReason, setAcceptReason] = useState('')
   const [rejectReason, setRejectReason] = useState('')
@@ -68,6 +68,8 @@ export default function FragmentCard({ index, text, inputWord, onAccept, onRejec
     </div>
   )
 }
+
+export default memo(FragmentCard)
 
 const card: React.CSSProperties = { background: 'var(--glass)', borderWidth: 1, borderStyle: 'solid', borderColor: 'var(--border)',
   padding: '18px 15px', display: 'flex', flexDirection: 'column', gap: 11, transition: 'border-color .2s' }
