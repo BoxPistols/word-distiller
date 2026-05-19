@@ -98,7 +98,7 @@ export default function RandomWord({ onSendToPoem }: RandomWordProps = {}) {
       {/* 無意味度 */}
       <div style={s.ctrlRow}>
         <span style={s.ctrlLbl}>無意味度</span>
-        <input type="range" min={0} max={4} step={1} value={levelIdx}
+        <input type="range" min={0} max={5} step={1} value={levelIdx}
           onChange={e => setLevelIdx(+e.target.value)}
           style={{ flex: 1, accentColor: 'var(--acc)', cursor: 'pointer' }} />
         <span style={s.ctrlDesc}>{LEVEL_LABELS[levelIdx]}</span>

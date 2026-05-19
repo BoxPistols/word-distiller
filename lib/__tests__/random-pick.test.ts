@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import { makeAssocState, pickByLevel } from '../random-pick'
+import { LEVEL_LABELS, makeAssocState, pickByLevel } from '../random-pick'
 import { concreteCategories, concreteNouns, concreteNounsByCategory } from '../random-words'
+import { abstractNouns } from '../abstract-words'
+import { onomatopoeia } from '../onomatopoeia'
 
 describe('pickByLevel', () => {
   it('Lv0 は必ず concreteNouns から', () => {
@@ -37,5 +39,32 @@ describe('pickByLevel', () => {
     // 次の呼び出しでカテゴリは再選択される（既存値かもしれないが、有効カテゴリのいずれか）
     pickByLevel(3, assoc)
     expect(concreteCategories.includes(assoc.category!)).toBe(true)
+  })
+
+  it('LEVEL_LABELS は 6 段階', () => {
+    expect(LEVEL_LABELS.length).toBe(6)
+  })
+
+  it('Lv5 は助詞を必ず含む二語フレーズ', () => {
+    // 助詞のいずれかを含むことを 30 回検証
+    const particleRegex = /[のとにをや]/
+    for (let i = 0; i < 30; i++) {
+      const w = pickByLevel(5, makeAssocState())
+      expect(particleRegex.test(w)).toBe(true)
+      expect(w.length).toBeGreaterThanOrEqual(3)  // 最短でも「名+助+名」
+    }
+  })
+
+  it('Lv1〜Lv4 の出力は全て辞書に含まれる（部分一致）', () => {
+    // 形容詞付きも考慮するため、辞書語のどれかが含まれていることを検証
+    const allWords = new Set<string>([...concreteNouns, ...abstractNouns, ...onomatopoeia])
+    for (let lv = 1; lv <= 4; lv++) {
+      for (let i = 0; i < 30; i++) {
+        const w = pickByLevel(lv, makeAssocState())
+        // 形容詞接頭の可能性があるので、辞書語のいずれかが部分一致するか確認
+        const hit = Array.from(allWords).some(d => w.includes(d))
+        expect(hit, `Lv${lv} の "${w}" は辞書語を含まない`).toBe(true)
+      }
+    }
   })
 })
