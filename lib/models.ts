@@ -2,9 +2,9 @@ import type { ApiType } from './types'
 
 export const MODELS = {
   openai: {
-    free:  'gpt-5.4-nano',
-    paid:  'gpt-5.4-mini',
-    labels: { free: 'GPT-5.4 Nano', paid: 'GPT-5.4 Mini' },
+    free:  'gpt-6-luna',
+    paid:  'gpt-6-luna',
+    labels: { free: 'GPT-6 Luna', paid: 'GPT-6 Luna' },
   },
   gemini: {
     free:  'gemini-2.5-flash',

@@ -75,7 +75,7 @@ export default function ApiSettings({ apiType, userKey, onApiTypeChange, onUserK
           {m.labels.paid}{hasPaid ? ' (使用中)' : ''}
         </span>
         <span style={{ fontSize: 12, fontFamily: 'var(--mono)', letterSpacing: '.12em', color: 'rgba(255,255,255,.3)' }}>
-          {hasPaid ? '— 自分のキーで上位モデルを使用中' : '— APIキーを入力すると上位モデルが解放されます'}
+          {hasPaid ? '— 自分のキーで使用中' : '— APIキーを入力すると、自分のキーで使えます'}
         </span>
       </div>
     </div>
