@@ -5,7 +5,7 @@
 
 import type { TtsProvider, TtsVoice, TtsSpeakOptions } from './types'
 
-// xAI 公開ボイス（machining-fundamentals での使用実績ベース）
+// xAI 公開ボイス（使用実績ベース）
 const XAI_VOICES: TtsVoice[] = [
   { id: 'ara', label: 'Ara（温かく親しみやすい）' },
   { id: 'eve', label: 'Eve（エネルギッシュ）' },
